@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>توصيله بحمص</title>
+<style>
+body{font-family:Arial;background:#111;color:#fff;margin:0;padding:20px;text-align:center}
+.box{max-width:450px;margin:auto;background:#1e1e1e;padding:20px;border-radius:20px}
+button,input,textarea{width:100%;padding:15px;margin:8px 0;border:0;border-radius:12px;font-size:18px;box-sizing:border-box}
+button{background:#ffc107;font-weight:bold;cursor:pointer}
+.dark{background:#333;color:#fff}
+.news{background:#ffc107;color:#000;padding:12px;border-radius:12px;margin:10px 0;font-weight:bold}
+.card{background:#2a2a2a;padding:12px;border-radius:12px;margin:10px 0;text-align:right}
+.hide{display:none}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>🚕 توصيله بحمص</h1>
+<div id="news"></div>
+<div id="home">
+<button onclick="show('rider')">👤 أنا زبون</button>
+<button onclick="show('captain')">🚕 أنا كابتن</button>
+</div>
+<div id="rider" class="hide">
+<h2>تسجيل زبون</h2>
+<input id="rname" placeholder="الاسم">
+<input id="rphone" placeholder="رقم الموبايل">
+<input id="from" placeholder="من وين؟">
+<input id="to" placeholder="لوين؟">
+<button onclick="order()">اطلب مشوار</button>
+<button class="dark" onclick="show('home')">رجوع</button>
+</div>
+<div id="captain" class="hide">
+<h2>تسجيل كابتن</h2>
+<input id="cname" placeholder="الاسم">
+<input id="cphone" placeholder="رقم الموبايل">
+<input id="car" placeholder="نوع السيارة ورقمها">
+<button onclick="regCaptain()">سجّل كابتن</button>
+<div id="orders"></div>
+<button class="dark" onclick="show('home')">رجوع</button>
+</div>
+<div id="admin" class="hide">
+<h2>👑 المدير</h2>
+<textarea id="newsText" placeholder="اكتب الخبر هون"></textarea>
+<button onclick="publish()">📢 نشر الخبر</button>
+<h3>الكباتن الناطرين موافقة</h3>
+<div id="pending"></div>
+<h3>الطلبات</h3>
+<div id="allOrders"></div>
+</div>
+</div>
+<script>
+let db=JSON.parse(localStorage.getItem('tawseela')||'{"news":[],"captains":[],"orders":[]}');
+function save(){localStorage.setItem('tawseela',JSON.stringify(db));render()}
+function show(id){['home','rider','captain','admin'].forEach(x=>document.getElementById(x).classList.add('hide'));document.getElementById(id).classList.remove('hide');render()}
+function order(){if(!rname.value||!rphone.value||!from.value||!to.value)return alert('عبّي
